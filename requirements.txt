@@ -1,0 +1,6 @@
+numpy
+pandas
+pyomo
+highspy
+matplotlib
+pillow
