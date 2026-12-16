@@ -65,7 +65,7 @@ def draw_year(mode):
         source = main_source(hourly, data).to_numpy().reshape(days, 24).T
         nights = int((source[3] == SOURCES.index("borrowed")).sum())
         fig.text(0.065, top, title, size=14, weight="bold", va="center")
-        fig.text(0.975, top, f"Not green at 3 a.m.: {nights} of {days} nights", size=12.5,
+        fig.text(0.975, top, f"Not green on its own at 3 a.m.: {nights} of {days} nights", size=12.5,
                  ha="right", va="center")
         big = fig.add_axes([0.065, top - 0.255, 0.91, 0.23])
         big.imshow(source, cmap=colors, vmin=-0.5, vmax=3.5, aspect="auto", origin="lower",

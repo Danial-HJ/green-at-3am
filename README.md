@@ -43,18 +43,18 @@ The setting is Bad Lauchstädt in Saxony-Anhalt, where a real 30 MW electrolyzer
 
 A small linear model ([model.py](model.py)) looks at every hour of a real year, with its real wind, sun and power prices. It picks the cheapest mix of wind power, solar power, electrolyzer and storage. Then it does the same again with a stricter matching rule. Nothing else changes between the runs. We repeat this for 2023, 2024 and 2025 and show the mean cost.
 
-The rule itself is one line in the model. Within each period, the plant may not take more from the grid than its own farms have given to the grid. The EU rule has one exception, and the model includes it. Grid power always counts in hours when the market price is very low (at most 20 EUR/MWh, or below 0.36 times the CO2 price).
+The rule itself is one line in the model. Within each period, the plant may not take more from the grid than its own farms have given to the grid. The EU rule has one exception, and the model includes it. Grid power always counts in hours when the market price is very low (at most 20 EUR/MWh, or below 0.36 times the CO<sub>2</sub> price).
 
 | What goes in | Value | Where it comes from |
 |---|---|---|
 | Wind power | 70 EUR/MWh | [German auction, November 2025](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260108_WindLand.html): 6.1 ct/kWh for a reference site, about 7 ct at a site with 80% of that yield |
 | Solar power | 50 EUR/MWh | [German auction, December 2025](https://bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260213_Solar1.html): 5.0 ct/kWh |
-| Grid power | hourly market price + 5 EUR/MWh | [SMARD](https://www.smard.de) |
+| Grid power | hourly market price + 5 EUR/MWh for levies and trading | [SMARD](https://www.smard.de), the 5 EUR are an assumption |
 | Power sales | market price, net sales up to 20% of the power used | same limit as the [EWI study](https://www.ewi.uni-koeln.de/cms/wp-content/uploads/2025/10/20251028_EWI_GreenHydrogenProduktionUnderRFNBOCriteria.pdf) |
 | Electrolyzer | 2,000 EUR/kW, 55 kWh per kg | [IEA](https://www.iea.org/commentaries/what-explains-the-cost-advantage-of-chinese-electrolysers): 1,900 to 2,500 USD/kW outside China in 2025 |
 | Steel tank, salt cavern | 600 and 40 EUR per kg of storage | [Papadias and Ahluwalia 2021](https://doi.org/10.1016/j.ijhydene.2021.08.028), adjusted to today's prices |
 | Interest, lifetime, upkeep | 7%, 20 years, 3% a year (storage 30 years, 1%) | assumption |
-| CO2 price | 84, 65 and 74 EUR/t (2023 to 2025) | yearly mean of the German auctions |
+| CO<sub>2</sub> price | 84, 65 and 74 EUR/t (2023 to 2025) | yearly mean of the German auctions |
 | The rule | Articles 5 and 6, member states may switch to the hour from July 2027 | [Regulation (EU) 2023/1184](https://eur-lex.europa.eu/eli/reg_del/2023/1184/oj) |
 
 ## Does the answer hold up?
